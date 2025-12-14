@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шегурова Дарья - Студентка ИСТ-37</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --accent-color: #f1f5f9;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --text-white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --sidebar-bg: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Заголовок */
+        .header {
+            background: var(--card-bg);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .name-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .photo-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .photo, .sidebar-photo, .footer-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .name-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .status {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .register-btn {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--text-white);
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--primary-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .register-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Основной контент */
+        .container {
+            display: flex;
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Боковая панель */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .sidebar-user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #334155;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-photo-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #334155;
+        }
+
+        .sidebar-name-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .sidebar-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-white);
+        }
+
+        .sidebar-divider {
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .sidebar-status {
+            font-size: 14px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background: #334155;
+            color: var(--text-white);
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Основное содержимое */
+        .main-content {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .main-content h2 {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .main-content h3 {
+            color: var(--primary-color);
+            margin: 25px 0 15px 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .main-content p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .main-content ul {
+            color: var(--text-light);
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .main-content li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        .main-content li:before {
+            content: "▸";
+            color: var(--primary-color);
+            position: absolute;
+            left: -15px;
+            font-weight: bold;
+        }
+
+        /* Футер */
+        .footer {
+            background: var(--card-bg);
+            padding: 40px 20px 20px;
+            margin-top: auto;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .footer-user-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-photo-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .footer-name-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .footer-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .footer-status {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .contact-icon-container {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary-color);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-color);
+        }
+
+        .contact-icon {
+            width: 12px;
+            height: 12px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Иконки для контактов (символы вместо изображений) */
+        .contact-icon-container::after {
+            content: "";
+            color: white;
+            font-size: 12px;
+        }
+
+        .contact-item:nth-child(1) .contact-icon-container::after {
+            content: "✆";
+        }
+
+        .contact-item:nth-child(2) .contact-icon-container::after {
+            content: "✉";
+        }
+
+        .contact-item:nth-child(3) .contact-icon-container::after {
+            content: "📍";
+        }
+
+        .contact-item:nth-child(4) .contact-icon-container::after {
+            content: "📠";
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact-text strong {
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .contact-text span {
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .footer-contact-section h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .response-time {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-light);
+        }
+
+        .form-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: var(--text-white);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .footer-middle {
+            padding-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .footer-social h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .social-desc {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-icon-container {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover .social-icon-container {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        /* Иконки для социальных сетей (символы вместо изображений) */
+        .social-icon-container::after {
+            content: "";
+            color: var(--primary-color);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .social-link:nth-child(1) .social-icon-container::after {
+            content: "in";
+        }
+
+        .social-link:nth-child(2) .social-icon-container::after {
+            content: "▶";
+        }
+
+        .social-link:nth-child(3) .social-icon-container::after {
+            content: "📷";
+        }
+
+        .social-link:hover .social-icon-container::after {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 2px solid var(--border-color);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .copyright {
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .navigation {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-btn, .register-btn {
+                text-align: center;
+                width: 100%;
+            }
+            
+            .main-content h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* Заглушка для изображений */
+        .photo-placeholder {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        /* Стили для форм */
+        .form-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .form-message.success {
+            background-color: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="name-section">
+                <div class="photo-container">
+                    <img src="c:\Users\FREE RIDE\Downloads\image.png" alt="Шегурова Дарья" class="photo">
+                </div>
+                <div class="name-info">
+                    <div class="name">Шегурова Дарья Александровна</div>
+                    <div class="divider"></div>
+                    <div class="status">Студентка группы ИСТ-37</div>
+                </div>
+            </div>
+            <nav class="navigation">
+                <a href="home" class="nav-btn">Дом</a>
+                <a href="about" class="nav-btn">Обо мне</a>
+                <a href="interests" class="nav-btn">Интересы</a>
+                <a href="education" class="nav-btn">Образование</a>
+                <a href="contact" class="nav-btn">Контакт</a>
+                <a href="register" class="register-btn">Зарегистрироваться</a>
+            </nav>
+        </div>
+    </header>
+
+     <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-user-info">
+                <div class="sidebar-photo-container">
+                    <img src="c:\Users\FREE RIDE\Downloads\image.png" alt="Шегурова Дарья" class="sidebar-photo">
+                </div>
+                <div class="sidebar-name-info">
+                    <div class="sidebar-name">Шегурова Дарья Александровна</div>
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-status">Студентка группы ИСТ-37</div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <nav class="sidebar-nav">
+                    <a href="dashboard" class="sidebar-item">
+                        <span class="icon">⚙️</span>
+                        Панель инструментов
+                    </a>
+                    <a href="understanding" class="sidebar-item">
+                        <span class="icon">💡</span>
+                        Понимание
+                    </a>
+                    <a href="people" class="sidebar-item">
+                        <span class="icon">👥</span>
+                        Люди и термины
+                    </a>
+                    <a href="products" class="sidebar-item">
+                        <span class="icon">📦</span>
+                        Продукты
+                    </a>
+                    <a href="inbox" class="sidebar-item">
+                        <span class="icon">📥</span>
+                        Входящие
+                    </a>
+                    <a href="returns" class="sidebar-item">
+                        <span class="icon">🔄</span>
+                        Возвраты
+                    </a>
+                    <a href="profile" class="sidebar-item">
+                        <span class="icon">👤</span>
+                        Профиль
+                    </a>
+                </nav>
+            </div>
+        </aside>
+        
+        <main class="main-content" id="home">
+            <h2>Добро пожаловать на мою страницу</h2>
+            <p>Я, Шегурова Дарья Александровна, студентка группы ИСТ-37, увлекаюсь разработкой программного обеспечения и изучением современных технологий.</p>
+            
+            <h3 id="interests">Мои интересы:</h3>
+            <ul>
+                <li>Веб-разработка</li>
+                <li>Базы данных</li>
+                <li>Искусственный интеллект</li>
+                <li>Мобильная разработка</li>
+                <li>UI/UX дизайн</li>
+                <li>Кибербезопасность</li>
+            </ul>
+            
+            <h3 id="education">Образование:</h3>
+            <p>Студентка направления "Информационные системы и технологии". Изучаю программирование, алгоритмы, веб-технологии и управление проектами. В настоящее время прохожу курс по Full-Stack разработке и активно изучаю современные фреймворки.</p>
+            
+            <h3 id="about">Цели:</h3>
+            <p>Стремлюсь стать full-stack разработчиком и участвовать в интересных IT-проектах. Хочу развиваться в области создания пользовательских интерфейсов и backend-разработки. В планах - участие в хакатонах и стажировка в IT-компании.</p>
+            
+            <h3>Навыки:</h3>
+            <ul>
+                <li>HTML, CSS, JavaScript</li>
+                <li>React, Vue.js</li>
+                <li>Python, Java</li>
+                <li>MySQL, PostgreSQL</li>
+                <li>Git, Docker</li>
+                <li>Figma, Adobe XD</li>
+            </ul>
+        </main>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-user-section">
+                    <div class="footer-user-info">
+                        <div class="footer-photo-container">
+                           <img src="c:\Users\FREE RIDE\Downloads\image.png" alt="Шегурова Дарья" class="photo"> 
+                        </div>
+                        <div class="footer-name-info">
+                            <div class="footer-name">Шегурова Дарья Александровна</div>
+                            <div class="footer-divider"></div>
+                            <div class="footer-status">Студентка группы ИСТ-37</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon-container"></div>
+                            <div class="contact-text">
+                                <strong>Телефон</strong>
+                                <span>+7 (XXX) XXX-XX-XX</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon-container"></div>
+                            <div class="contact-text">
+                                <strong>Почта</strong>
+                                <span>darasegurova4686@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon-container"></div>
+                            <div class="contact-text">
+                                <strong>Адрес</strong>
+                                <span>Россия, г. Йошкар-Ола</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon-container"></div>
+                            <div class="contact-text">
+                                <strong>Университет</strong>
+                                <span>Волгатех</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-contact-section">
+                    <h3>Связаться со мной</h3>
+                    <p class="response-time">Обычно отвечаю в течение 24 часов.</p>
+                    
+                    <div class="contact-form" id="register">
+                        <input type="text" placeholder="Имя" class="form-input" id="name-input">
+                        <input type="email" placeholder="Электронная почта" class="form-input" id="email-input">
+                        <textarea placeholder="Сообщение" class="form-textarea" id="message-input"></textarea>
+                        <div class="form-message" id="form-message"></div>
+                        <button class="submit-btn" id="submit-btn">Отправить сообщение</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-middle">
+                <div class="footer-social">
+                    <h3>Социальные сети</h3>
+                    <p class="social-desc">Подпишитесь на меня, чтобы быть в курсе последних проектов и достижений!</p>
+                    
+                    <div class="social-links">
+                        <a href="https://linkedin.com" class="social-link" target="_blank">
+                            <div class="social-icon-container"></div>
+                        </a>
+                        <a href="https://youtube.com" class="social-link" target="_blank">
+                            <div class="social-icon-container"></div>
+                        </a>
+                        <a href="https://instagram.com" class="social-link" target="_blank">
+                            <div class="social-icon-container"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href=">Политика конфиденциальности</a>
+                    <a href=">Условия использования</a>
+                    <a href="contact">Контакты</a>
+                </div>
+                <div class="copyright">
+                    © 2025 Шегурова Дарья. Все права защищены.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Обработка формы
+        document.getElementById('submit-btn').addEventListener ('click', function() {
+            const name = document.getElementById('name-input').value;
+            const email = document.getElementById('email-input').value;
+            const message = document.getElementById('message-input').value;
+            const formMessage = document.getElementById('form-message');
+            
+            // Проверка полей
+            if (!name || !email || !message) {
+                formMessage.textContent = 'Пожалуйста, заполните все поля.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+            
+            // Простая проверка email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                formMessage.textContent = 'Пожалуйста, введите корректный email.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+            
+            // Имитация отправки
+            formMessage.textContent = 'Спасибо за ваше сообщение! Я свяжусь с вами в ближайшее время.';
+            formMessage.className = 'form-message success';
+            
+            // Очистка полей
+            document.getElementById('name-input').value = '';
+            document.getElementById('email-input').value = '';
+            document.getElementById('message-input').value = '';
+            
+            // Прокрутка к сообщению
+            formMessage.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach (anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Обновление статуса в реальном времени
+        function updateStatus() {
+            const now = new Date();
+            const hours = now.getHours();
+            
+            let status = 'В сети';
+            if (hours < 6 || hours > 22) {
+                status = 'Не в сети';
+            } else if (hours >= 9 && hours <= 17) {
+                status = 'Учусь';
+            }
+            
+            // Обновляем статус во всех местах
+            document.querySelectorAll '.status, .sidebar-status,.footer-status).forEach (el =>  
+                el.textContent = status;
+            };
+        
+        
+        // Обновляем статус каждую минуту
+        updateStatus();
+        setInterval(updateStatus, 60000);
+    </script>
+</body>
+</html>
